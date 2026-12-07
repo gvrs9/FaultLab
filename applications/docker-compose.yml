@@ -80,6 +80,7 @@ services:
     environment:
       <<: *app-env
       SERVER_PORT: "8081"
+      FAULTLAB_ADMIN_ENABLED: ${FAULTLAB_ADMIN_ENABLED:-false}
       OTEL_SERVICE_NAME: inventory-service
       OTEL_RESOURCE_ATTRIBUTES: service.namespace=faultlab,deployment.environment=${DEPLOY_ENV:-local}
       DB_POOL_MAX_SIZE: ${INVENTORY_DB_POOL_MAX_SIZE:-10}
