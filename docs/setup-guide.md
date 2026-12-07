@@ -43,6 +43,18 @@ docker compose -f observability/docker-compose.yml up -d                      # 
 docker compose -f applications/docker-compose.yml --env-file .env --profile local-db up -d --build
 ```
 
+## Lab-only administrative endpoints
+
+The `/admin/**` endpoints control fault injection and artificial database delays. They are disabled by default via `FAULTLAB_ADMIN_ENABLED=false`.
+
+For an isolated local experiment only, set `FAULTLAB_ADMIN_ENABLED=true` in `.env`, then recreate the application containers:
+
+```powershell
+docker compose -f applications/docker-compose.yml --env-file .env up -d --build
+```
+
+Do not enable this flag for a remotely reachable deployment. The endpoints are unauthenticated lab controls and must not be exposed publicly.
+
 ## 4. Stop
 ```powershell
 ./scripts/stop-all.ps1                 # keep data
