@@ -1,0 +1,18 @@
+meta {
+  name: Order Service Prometheus Metrics
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{orderUrl}}/actuator/prometheus
+  body: none
+  auth: none
+}
+
+docs {
+  # Order Service Prometheus Metrics
+
+  Raw Prometheus scrape endpoint (scraped every 5s by Prometheus).
+  Key metrics to look for: `faultlab_orders_total`, `faultlab_downstream_attempts_total`, `faultlab_downstream_calls_total`, `resilience4j_circuitbreaker_state`, `resilience4j_bulkhead_available_concurrent_calls`, and `hikaricp_connections_*`.
+}

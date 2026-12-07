@@ -1,0 +1,17 @@
+meta {
+  name: Grafana Health
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{grafanaUrl}}/api/health
+  body: none
+  auth: none
+}
+
+docs {
+  # Grafana Health
+
+  Checks that Grafana (`http://localhost:3000`, default `admin`/`admin`) is up and its internal DB is healthy.
+}

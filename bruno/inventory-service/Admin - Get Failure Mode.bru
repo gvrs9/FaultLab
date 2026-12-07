@@ -1,0 +1,17 @@
+meta {
+  name: Admin - Get Failure Mode
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{inventoryUrl}}/admin/failure-mode
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Inventory Failure Mode
+
+  Returns the active `FailureSimulator` settings (`mode`, `slowLatencyMs`, `failureRate`, `baseLatencyMs`) and `dbDelayMs`.
+}

@@ -1,0 +1,18 @@
+meta {
+  name: Get Reservation
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{inventoryUrl}}/api/inventory/reservations/{{idempotencyKey}}
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Reservation
+
+  Looks up an existing reservation in `inventory-service` by its `Idempotency-Key` (for orders placed via `order-service`, this is the `orderId` UUID).
+  Great for proving that `SLOW_5_SECONDS` or `PROCESS_THEN_FAIL_ONCE` actually committed the reservation in B even though A saw a timeout or 500.
+}

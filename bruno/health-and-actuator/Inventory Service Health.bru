@@ -1,0 +1,17 @@
+meta {
+  name: Inventory Service Health
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{inventoryUrl}}/actuator/health
+  body: none
+  auth: none
+}
+
+docs {
+  # Inventory Service Health
+
+  Full Spring Boot Actuator health (`show-details: always`), including PostgreSQL `db` health, diskSpace, liveness, and readiness.
+}

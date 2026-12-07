@@ -1,0 +1,17 @@
+meta {
+  name: Inventory Service Readiness
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{inventoryUrl}}/actuator/health/readiness
+  body: none
+  auth: none
+}
+
+docs {
+  # Inventory Service Readiness Probe
+
+  Used by Docker Compose healthcheck (`order-service` waits for `inventory-service` to be healthy before starting).
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Prometheus Query - Orders Total
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{prometheusUrl}}/api/v1/query?query=faultlab_orders_total
+  body: none
+  auth: none
+}
+
+params:query {
+  query: faultlab_orders_total
+}
+
+docs {
+  # Prometheus PromQL Query
+
+  Runs an instant PromQL query for `faultlab_orders_total` broken down by order outcome.
+  Edit the `query` parameter to inspect other metrics like `hikaricp_connections_active` or `resilience4j_circuitbreaker_state`.
+}

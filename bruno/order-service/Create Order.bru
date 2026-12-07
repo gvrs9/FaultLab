@@ -1,0 +1,51 @@
+meta {
+  name: Create Order
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{orderUrl}}/api/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Idempotency-Key: {{idempotencyKey}}
+}
+
+body:json {
+  {
+    "productId": "{{productId}}",
+    "quantity": 1
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.orderId) {
+    bru.setEnvVar("orderId", res.body.orderId);
+  }
+}
+
+docs {
+  # Create Order
+
+  Places an order in `order-service` and synchronously reserves stock in `inventory-service`.
+  The post-response script saves `orderId` into your active Bruno environment for `Get Order`.
+
+  ## Request Headers
+  - `Idempotency-Key` (optional, regex `[A-Za-z0-9._:-]{1,100}`): ensures safe retries. If omitted, `order-service` generates a random UUID (no client deduplication).
+
+  ## Response Codes
+  - `201 Created` (`CONFIRMED`): stock reserved on this request.
+  - `200 OK` (`CONFIRMED`): idempotent replay (`Idempotent-Replayed: true`).
+  - `409 Conflict` (`REJECTED`): insufficient stock or unknown product (definitive).
+  - `202 Accepted` (`RESERVATION_UNKNOWN` / `PENDING`): request reached inventory or timed out without a definitive answer. Retry with the **same** `Idempotency-Key` or wait for `OrderReconciler` (every 30s).
+  - `503 Service Unavailable` (`FAILED`): inventory not called (circuit breaker open or bulkhead full). Safe to retry.
+  - `400` / `422`: invalid payload or `Idempotency-Key` reused with a different payload.
+
+  ## Response Headers
+  - `X-Downstream-Attempts`: how many HTTP attempts `order-service` made to `inventory-service`.
+  - `Idempotent-Replayed`: `true` if replayed from an existing order.
+}

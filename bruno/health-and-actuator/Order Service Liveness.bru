@@ -1,0 +1,17 @@
+meta {
+  name: Order Service Liveness
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{orderUrl}}/actuator/health/liveness
+  body: none
+  auth: none
+}
+
+docs {
+  # Order Service Liveness Probe
+
+  Indicates whether the JVM/Spring application state is alive. If Tomcat threads are saturated under cascading failure (`docs/experiments.md` 2.3), this probe may time out.
+}

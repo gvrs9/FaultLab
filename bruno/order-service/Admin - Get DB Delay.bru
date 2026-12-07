@@ -1,0 +1,17 @@
+meta {
+  name: Admin - Get DB Delay
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{orderUrl}}/admin/db-delay
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Order Service DB Delay
+
+  Returns the current artificial `pg_sleep` delay (in milliseconds) injected into every `order-service` database operation.
+}

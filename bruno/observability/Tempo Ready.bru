@@ -1,0 +1,17 @@
+meta {
+  name: Tempo Ready
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{tempoUrl}}/ready
+  body: none
+  auth: none
+}
+
+docs {
+  # Tempo Readiness
+
+  Returns `200 ready` when Grafana Tempo trace storage is ready to ingest and query spans.
+}

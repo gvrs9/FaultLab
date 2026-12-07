@@ -1,0 +1,17 @@
+meta {
+  name: Admin - Reset
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{inventoryUrl}}/admin/reset
+  body: none
+  auth: none
+}
+
+docs {
+  # Reset Inventory Admin State
+
+  Resets `FailureSimulator` back to `NORMAL` (0ms latency) and `dbDelayMs` back to `0`. Run between experiments.
+}

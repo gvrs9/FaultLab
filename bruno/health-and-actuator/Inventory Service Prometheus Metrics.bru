@@ -1,0 +1,18 @@
+meta {
+  name: Inventory Service Prometheus Metrics
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{inventoryUrl}}/actuator/prometheus
+  body: none
+  auth: none
+}
+
+docs {
+  # Inventory Service Prometheus Metrics
+
+  Raw Prometheus scrape endpoint for `inventory-service`.
+  Key metrics: `faultlab_inventory_reservations_total`, `faultlab_db_operation_seconds`, `faultlab_db_errors_total`, and `hikaricp_connections_*`.
+}

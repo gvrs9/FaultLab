@@ -1,0 +1,17 @@
+meta {
+  name: OTel Collector Health
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{otelHealthUrl}}/
+  body: none
+  auth: none
+}
+
+docs {
+  # OTel Collector Health
+
+  Checks the OpenTelemetry Collector `health_check` extension on port `13133` (`Server available`).
+}

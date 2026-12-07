@@ -47,7 +47,7 @@ public class OrderRepository {
                         SET status = :status, failure_reason = :reason,
                             downstream_attempts = downstream_attempts + :attempts, updated_at = now()
                         WHERE order_id = :id AND status NOT IN ('CONFIRMED', 'REJECTED')
-                        RETURNING """ + COLUMNS)
+                        RETURNING""" + " " + COLUMNS)
                 .param("status", status.name()).param("reason", reason)
                 .param("attempts", additionalAttempts).param("id", orderId)
                 .query(OrderRepository::map).optional();

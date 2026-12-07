@@ -21,6 +21,7 @@ FROM ${RUNTIME_IMAGE}
 ARG OTEL_AGENT_VERSION=2.20.1
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/otel \
     && groupadd --system app && useradd --system --gid app --home /app app
 WORKDIR /app
 ADD --chmod=444 https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/download/v${OTEL_AGENT_VERSION}/opentelemetry-javaagent.jar /opt/otel/opentelemetry-javaagent.jar

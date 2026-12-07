@@ -1,0 +1,17 @@
+meta {
+  name: Inventory Service Liveness
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{inventoryUrl}}/actuator/health/liveness
+  body: none
+  auth: none
+}
+
+docs {
+  # Inventory Service Liveness Probe
+
+  Indicates whether `inventory-service` internal state is alive (`200 UP`).
+}
