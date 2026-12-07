@@ -116,6 +116,7 @@ Without the OTel agent the services run normally; traces are simply not exported
 | `FAILURE_BASE_LATENCY_MS` | 0 |
 
 ### Compose-only
+| `FAULTLAB_ADMIN_ENABLED` | `false` | Explicitly enables unauthenticated `/admin/**` lab controls; local isolated experiments only |
 `USE_LOCAL_DB`, `POSTGRES_MAX_CONNECTIONS`, `*_HOST_PORT`, `ORDER_CPUS/MEMORY`, `INVENTORY_CPUS/MEMORY`,
 `DEPLOY_ENV`, `GRAFANA_ADMIN_USER/PASSWORD`, image overrides (`POSTGRES_IMAGE`, `PROMETHEUS_IMAGE`, `GRAFANA_IMAGE`,
 `TEMPO_IMAGE`, `OTEL_COLLECTOR_IMAGE`, `ELASTICSEARCH_IMAGE`, `LOGSTASH_IMAGE`).
