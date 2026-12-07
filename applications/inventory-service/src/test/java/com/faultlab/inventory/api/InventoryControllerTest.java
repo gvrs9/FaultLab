@@ -29,10 +29,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest({InventoryController.class, AdminController.class})
+@TestPropertySource(properties = "faultlab.admin.enabled=true")
 class InventoryControllerTest {
 
     private static final UUID ORDER = UUID.fromString("11111111-1111-1111-1111-111111111111");
