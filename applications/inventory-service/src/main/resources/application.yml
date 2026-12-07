@@ -68,6 +68,8 @@ management:
         faultlab.db.operation: 30s
 
 faultlab:
+  admin:
+    enabled: ${FAULTLAB_ADMIN_ENABLED:false}
   db:
     artificial-delay: ${DB_ARTIFICIAL_DELAY:0ms}
   failure:
