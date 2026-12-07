@@ -53,6 +53,10 @@ curl -X POST localhost:8080/admin/db-delay -H 'Content-Type: application/json' -
 curl -X POST localhost:8080/admin/reset
 ```
 
+## Lab-only administrative endpoints
+
+Fault-injection and artificial DB-delay controls under `/admin/**` are disabled by default. To use them in an isolated local lab, set `FAULTLAB_ADMIN_ENABLED=true` in `.env` and recreate the application containers. Keep it `false` for any remotely reachable deployment. These endpoints are powerful test controls, not production administration APIs.
+
 ## Bruno API collection
 
 Open `bruno/` in [Bruno](https://www.usebruno.com/) for 27 documented requests covering:
