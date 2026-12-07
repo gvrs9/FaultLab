@@ -1,0 +1,17 @@
+meta {
+  name: Prometheus Targets
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{prometheusUrl}}/api/v1/targets
+  body: none
+  auth: none
+}
+
+docs {
+  # Prometheus Scrape Targets
+
+  Lists all active scrape targets (`order-service`, `inventory-service`, `tempo`, etc.) and their `health` (`up` / `down`) and `lastError`.
+}

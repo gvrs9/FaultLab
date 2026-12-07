@@ -64,8 +64,6 @@ management:
         hikaricp.connections.acquire: true
         hikaricp.connections.usage: true
       maximum-expected-value:
-        http.server.requests: 30s
-        http.client.requests: 30s
         faultlab.db.operation: 30s
 
 faultlab:

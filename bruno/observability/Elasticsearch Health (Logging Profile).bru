@@ -1,0 +1,17 @@
+meta {
+  name: Elasticsearch Health (Logging Profile)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{elasticsearchUrl}}/_cluster/health
+  body: none
+  auth: none
+}
+
+docs {
+  # Elasticsearch Cluster Health (Optional Logging Profile)
+
+  Only reachable when started with the `logging` profile (`./scripts/start-observability.ps1 -Logging` or `--profile logging`).
+}

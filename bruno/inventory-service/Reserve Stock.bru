@@ -1,0 +1,39 @@
+meta {
+  name: Reserve Stock
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{inventoryUrl}}/api/inventory/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Idempotency-Key: {{idempotencyKey}}
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "productId": "{{productId}}",
+    "quantity": 1
+  }
+}
+
+docs {
+  # Reserve Stock
+
+  Directly calls `inventory-service` to reserve stock and decrement `available` in a single atomic DB transaction.
+  Normally called by `order-service` using `orderId` as the `Idempotency-Key`.
+
+  ## Response Codes
+  - `201 Created`: new reservation committed.
+  - `200 OK`: idempotent replay (`replayed: true`), stock was NOT decremented again.
+  - `404 Not Found`: unknown `productId`.
+  - `409 Conflict`: insufficient stock.
+  - `422 Unprocessable Entity`: `Idempotency-Key` reused with a different payload.
+  - `500` / `503`: injected failure from `FailureSimulator` (or Hikari pool timeout).
+}

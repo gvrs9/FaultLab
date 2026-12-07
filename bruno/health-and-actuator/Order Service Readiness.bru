@@ -1,0 +1,17 @@
+meta {
+  name: Order Service Readiness
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{orderUrl}}/actuator/health/readiness
+  body: none
+  auth: none
+}
+
+docs {
+  # Order Service Readiness Probe
+
+  Used by Docker Compose healthcheck and ALB/Kubernetes readiness probes. Returns `200 UP` when the service is ready to accept traffic.
+}

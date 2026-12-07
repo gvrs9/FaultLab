@@ -1,0 +1,17 @@
+meta {
+  name: Prometheus Healthy
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{prometheusUrl}}/-/healthy
+  body: none
+  auth: none
+}
+
+docs {
+  # Prometheus Health
+
+  Returns `200 Prometheus Server is Healthy.` when Prometheus is up.
+}

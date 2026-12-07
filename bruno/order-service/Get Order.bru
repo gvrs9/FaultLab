@@ -1,0 +1,18 @@
+meta {
+  name: Get Order
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{orderUrl}}/api/orders/{{orderId}}
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Order
+
+  Fetches the current state of an order by `orderId` (automatically populated when you run **Create Order**).
+  Useful after a `202 RESERVATION_UNKNOWN` response to watch `OrderReconciler` transition the order to `CONFIRMED` or `REJECTED`.
+}

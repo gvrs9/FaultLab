@@ -1,0 +1,17 @@
+meta {
+  name: Order Service Health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{orderUrl}}/actuator/health
+  body: none
+  auth: none
+}
+
+docs {
+  # Order Service Health
+
+  Full Spring Boot Actuator health (`show-details: always`), including PostgreSQL `db` health, diskSpace, liveness, and readiness.
+}

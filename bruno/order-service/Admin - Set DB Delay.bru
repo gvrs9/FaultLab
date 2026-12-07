@@ -1,0 +1,30 @@
+meta {
+  name: Admin - Set DB Delay
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{orderUrl}}/admin/db-delay
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "delayMs": 200
+  }
+}
+
+docs {
+  # Set Order Service DB Delay (Lab-Only)
+
+  Injects an artificial `pg_sleep` delay inside every `order-service` DB transaction to simulate slow queries and HikariCP pool exhaustion (see `docs/experiments.md` Part 3).
+
+  - Watch **Hikari active / idle / pending** and **Connection acquisition time** in Grafana (`Resilience and Database` dashboard).
+  - Run **Admin - Reset** when finished.
+}

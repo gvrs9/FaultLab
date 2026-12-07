@@ -1,0 +1,18 @@
+meta {
+  name: Get Stock
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{inventoryUrl}}/api/inventory/{{productId}}
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Stock
+
+  Returns `available` and `reserved` counts for `{{productId}}` (default `P-0001`).
+  Returns `404` if the product does not exist.
+}

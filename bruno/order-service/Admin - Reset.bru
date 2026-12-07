@@ -1,0 +1,17 @@
+meta {
+  name: Admin - Reset
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{orderUrl}}/admin/reset
+  body: none
+  auth: none
+}
+
+docs {
+  # Reset Order Service Admin State
+
+  Resets `order-service` artificial DB delay back to `0ms`. Run this between HikariCP experiments.
+}

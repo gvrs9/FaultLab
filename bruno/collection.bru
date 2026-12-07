@@ -1,0 +1,15 @@
+docs {
+  # FaultLab API Collection
+
+  Containerised distributed-systems lab for learning failure handling, idempotency, HikariCP pool dynamics, and observability.
+
+  ## Environments
+  - **local**: `localhost` ports (`8080`, `8081`, `9090`, `3000`, `3200`, `13133`, `9200`)
+  - **docker**: Container DNS names on `faultlab-net` (`order-service`, `inventory-service`, etc.)
+  - **deploy**: Template URLs for remote / AWS deployments
+
+  ## Core Flow (`POST /api/orders`)
+  1. `order-service` inserts `PENDING` (`INSERT ... ON CONFLICT (idempotency_key) DO NOTHING`) and commits.
+  2. `order-service` calls `inventory-service` (`Retry( CircuitBreaker( Bulkhead( HTTP ) ) )`) — **no DB connection is held during the HTTP call**.
+  3. `order-service` records `CONFIRMED`, `REJECTED`, `FAILED`, or `RESERVATION_UNKNOWN` in a separate short transaction.
+}

@@ -1,0 +1,39 @@
+meta {
+  name: Admin - Set Failure Mode
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{inventoryUrl}}/admin/failure-mode
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "mode": "FAIL_FIRST_2",
+    "slowLatencyMs": 5000,
+    "failureRate": 0.3,
+    "baseLatencyMs": 0,
+    "dbDelayMs": 0
+  }
+}
+
+docs {
+  # Set Inventory Failure Mode (Lab-Only)
+
+  Controls fault injection and artificial DB delay in `inventory-service`.
+
+  ## Failure Modes
+  - `NORMAL`: healthy (optional `baseLatencyMs` or `dbDelayMs`)
+  - `FAIL_FIRST_2`: fails first 2 attempts per key with 503, succeeds on 3rd (tests retry + traces)
+  - `ALWAYS_FAIL`: fails every call with 503 (tests jitter + circuit breaker opening)
+  - `SLOW_5_SECONDS`: sleeps `slowLatencyMs` (default 5000ms) before/during handling (tests timeouts > 2s and `RESERVATION_UNKNOWN`)
+  - `PROCESS_THEN_FAIL_ONCE`: **commits the DB reservation first**, then returns HTTP 500 once (tests idempotency under lost responses)
+  - `RANDOM_FAILURE`: fails with probability `failureRate` (0.0–1.0)
+}

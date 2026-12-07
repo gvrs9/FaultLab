@@ -1,0 +1,22 @@
+meta {
+  name: Tempo Search Traces
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{tempoUrl}}/api/search?limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 10
+}
+
+docs {
+  # Tempo Search Traces
+
+  Returns the 10 most recent distributed traces stored in Tempo.
+  Each order produces a single trace spanning `order-service` (server) → `inventory-service` (client + server) + JDBC spans.
+}
