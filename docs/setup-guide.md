@@ -43,6 +43,18 @@ docker compose -f observability/docker-compose.yml up -d                      # 
 docker compose -f applications/docker-compose.yml --env-file .env --profile local-db up -d --build
 ```
 
+## Lab-only administrative endpoints
+
+The `/admin/**` endpoints control fault injection and artificial database delays. They are disabled by default via `FAULTLAB_ADMIN_ENABLED=false`.
+
+For an isolated local experiment only, set `FAULTLAB_ADMIN_ENABLED=true` in `.env`, then recreate the application containers:
+
+```powershell
+docker compose -f applications/docker-compose.yml --env-file .env up -d --build
+```
+
+Do not enable this flag for a remotely reachable deployment. The endpoints are unauthenticated lab controls and must not be exposed publicly.
+
 ## 4. Stop
 ```powershell
 ./scripts/stop-all.ps1                 # keep data
@@ -104,6 +116,5 @@ Without the OTel agent the services run normally; traces are simply not exported
 | `FAILURE_BASE_LATENCY_MS` | 0 |
 
 ### Compose-only
-`USE_LOCAL_DB`, `POSTGRES_MAX_CONNECTIONS`, `*_HOST_PORT`, `ORDER_CPUS/MEMORY`, `INVENTORY_CPUS/MEMORY`,
-`DEPLOY_ENV`, `GRAFANA_ADMIN_USER/PASSWORD`, image overrides (`POSTGRES_IMAGE`, `PROMETHEUS_IMAGE`, `GRAFANA_IMAGE`,
-`TEMPO_IMAGE`, `OTEL_COLLECTOR_IMAGE`, `ELASTICSEARCH_IMAGE`, `LOGSTASH_IMAGE`).
+- `FAULTLAB_ADMIN_ENABLED` (default `false`): explicitly enables unauthenticated `/admin/**` lab controls; local isolated experiments only.
+- Other Compose settings: `USE_LOCAL_DB`, `POSTGRES_MAX_CONNECTIONS`, `*_HOST_PORT`, `ORDER_CPUS/MEMORY`, `INVENTORY_CPUS/MEMORY`, `DEPLOY_ENV`, `GRAFANA_ADMIN_USER/PASSWORD`, and image overrides (`POSTGRES_IMAGE`, `PROMETHEUS_IMAGE`, `GRAFANA_IMAGE`, `TEMPO_IMAGE`, `OTEL_COLLECTOR_IMAGE`, `ELASTICSEARCH_IMAGE`, `LOGSTASH_IMAGE`).

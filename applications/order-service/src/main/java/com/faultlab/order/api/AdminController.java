@@ -5,6 +5,7 @@ import com.faultlab.order.api.ApiModels.DbDelayResponse;
 import com.faultlab.order.db.DbOperations;
 import jakarta.validation.Valid;
 import java.time.Duration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 /** Lab-only: change order-service's artificial DB delay at runtime (HikariCP experiments). */
 @RestController
 @RequestMapping("/admin")
+@ConditionalOnProperty(prefix = "faultlab.admin", name = "enabled", havingValue = "true")
 public class AdminController {
 
     private final DbOperations db;

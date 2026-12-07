@@ -7,15 +7,17 @@ import com.faultlab.inventory.failure.FailureSettings;
 import com.faultlab.inventory.failure.FailureSimulator;
 import jakarta.validation.Valid;
 import java.time.Duration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Lab-only control plane. Not meant to be exposed outside the lab network. */
+/** Lab-only control plane. Enable explicitly only in an isolated development environment. */
 @RestController
 @RequestMapping("/admin")
+@ConditionalOnProperty(prefix = "faultlab.admin", name = "enabled", havingValue = "true")
 public class AdminController {
 
     private final FailureSimulator failures;
